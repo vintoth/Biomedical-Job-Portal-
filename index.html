@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioMedJobs | Biomedical & Life Sciences Job Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="brand-icon">+</span>
+        <span class="brand-text">BioMed<strong>Jobs</strong></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#jobs">Browse Jobs</a>
+        <a href="#categories">Specialties</a>
+        <a href="#alerts">Job Alerts</a>
+        <button id="openPostModalBtn" class="btn btn-outline">Post a Job</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Advance Your Career in Biomedical Engineering & Life Sciences</h1>
+      <p>Discover verified opportunities in Medical Devices, Clinical Engineering, Biotech R&D, Regulatory Affairs, and Quality Assurance.</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by role, skill, or company (e.g., ISO 13485, Clinical, R&D)..." />
+        <select id="categoryFilter">
+          <option value="ALL">All Specialties</option>
+          <option value="Biomedical Engineering">Biomedical Engineering</option>
+          <option value="Medical Devices">Medical Devices</option>
+          <option value="Biotech Research">Biotech Research</option>
+          <option value="Quality & Regulatory">Quality & Regulatory</option>
+        </select>
+        <select id="typeFilter">
+          <option value="ALL">All Work Modes</option>
+          <option value="On-site">On-site</option>
+          <option value="Hybrid">Hybrid</option>
+          <option value="Remote">Remote</option>
+        </select>
+        <button id="searchBtn" class="btn btn-primary">Search Jobs</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories" class="categories-section">
+    <div class="container">
+      <h2>Explore by Biomedical Domain</h2>
+      <div class="category-grid">
+        <div class="category-card" data-category="Biomedical Engineering">
+          <h3>Biomedical Engineering</h3>
+          <p>Hospital equipment maintenance, medical imaging systems, and clinical instrumentation.</p>
+        </div>
+        <div class="category-card" data-category="Medical Devices">
+          <h3>Medical Devices R&D</h3>
+          <p>Design, prototyping, verification, and validation of Class II & III medical devices.</p>
+        </div>
+        <div class="category-card" data-category="Biotech Research">
+          <h3>Biotech & Clinical Research</h3>
+          <p>Bioprocessing, molecular diagnostics, clinical trials, and laboratory analytics.</p>
+        </div>
+        <div class="category-card" data-category="Quality & Regulatory">
+          <h3>Quality & Regulatory Affairs</h3>
+          <p>FDA 510(k), EU MDR, ISO 13485 compliance, and post-market surveillance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="jobs" class="jobs-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Opportunities</h2>
+        <span id="jobCount" class="job-count">Showing 0 jobs</span>
+      </div>
+      <div id="jobsList" class="jobs-grid"></div>
+    </div>
+  </main>
+
+  <section id="alerts" class="alerts-section">
+    <div class="container alert-box">
+      <div>
+        <h2>Get Tailored BioMed Job Alerts</h2>
+        <p>Receive curated biomedical and healthcare technology roles directly in your inbox.</p>
+      </div>
+      <form id="alertForm" class="alert-form">
+        <input type="email" id="alertEmail" placeholder="Enter your email address" required />
+        <select id="alertDomain">
+          <option value="All Domains">All Domains</option>
+          <option value="Biomedical Engineering">Biomedical Engineering</option>
+          <option value="Medical Devices">Medical Devices</option>
+          <option value="Biotech Research">Biotech Research</option>
+          <option value="Quality & Regulatory">Quality & Regulatory</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <p id="alertFeedback" class="feedback-msg"></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 BioMedJobs Portal. Built for Biomedical & Healthcare Innovation.</p>
+    </div>
+  </footer>
+
+  <!-- Post Job Modal -->
+  <div id="postJobModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Post a New Biomedical Role</h3>
+        <button id="closePostModalBtn" class="close-btn">&times;</button>
+      </div>
+      <form id="postJobForm" class="modal-form">
+        <label>Job Title
+          <input type="text" id="postTitle" placeholder="e.g., Senior Clinical Engineer" required />
+        </label>
+        <label>Company / Organization
+          <input type="text" id="postCompany" placeholder="e.g., MedTech Innovations" required />
+        </label>
+        <label>Location
+          <input type="text" id="postLocation" placeholder="e.g., Bengaluru / Remote" required />
+        </label>
+        <div class="form-row">
+          <label>Specialty
+            <select id="postCategory">
+              <option value="Biomedical Engineering">Biomedical Engineering</option>
+              <option value="Medical Devices">Medical Devices</option>
+              <option value="Biotech Research">Biotech Research</option>
+              <option value="Quality & Regulatory">Quality & Regulatory</option>
+            </select>
+          </label>
+          <label>Work Mode
+            <select id="postType">
+              <option value="On-site">On-site</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="Remote">Remote</option>
+            </select>
+          </label>
+        </div>
+        <label>Salary Range
+          <input type="text" id="postSalary" placeholder="e.g., $85,000 - $110,000 / yr" required />
+        </label>
+        <label>Required Skills (comma-separated)
+          <input type="text" id="postSkills" placeholder="e.g., ISO 13485, IEC 60601, CAD" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Publish Job Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Apply Job Modal -->
+  <div id="applyJobModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="applyModalTitle">Apply for Position</h3>
+        <button id="closeApplyModalBtn" class="close-btn">&times;</button>
+      </div>
+      <form id="applyJobForm" class="modal-form">
+        <input type="hidden" id="applyJobId" />
+        <label>Full Name
+          <input type="text" id="applicantName" placeholder="Enter your full name" required />
+        </label>
+        <label>Email Address
+          <input type="email" id="applicantEmail" placeholder="you@example.com" required />
+        </label>
+        <label>Highest Qualification
+          <input type="text" id="applicantDegree" placeholder="e.g., B.E. Biomedical Engineering / M.Sc. Biotech" required />
+        </label>
+        <label>Cover Note / Key Experience
+          <textarea id="applicantNote" rows="3" placeholder="Briefly describe your relevant laboratory, clinical, or regulatory experience..." required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Submit Application</button>
+      </form>
+      <p id="applyFeedback" class="feedback-msg"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
